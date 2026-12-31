@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<title>Streckenkarte Deutschland</title>
+<meta name="description" content="Interaktive Karte deutscher Bahnstrecken mit Brücken, Tunneln, Panoramastrecken, Bahntrassenradwegen und Logbuch.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:"Barlow Semi Condensed";font-weight:400;font-display:swap;src:url(fonts/barlow-semi-condensed-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Semi Condensed";font-weight:500;font-display:swap;src:url(fonts/barlow-semi-condensed-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Semi Condensed";font-weight:600;font-display:swap;src:url(fonts/barlow-semi-condensed-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Semi Condensed";font-weight:700;font-display:swap;src:url(fonts/barlow-semi-condensed-latin-700-normal.woff2) format("woff2")}
+:root{color-scheme:light dark;--sea:light-dark(#b9d0d9,#0f1b20);--land:light-dark(#e6e8e0,#1b2526);--de:light-dark(#f8f8f3,#263233);--bg:light-dark(#fbfbf8,#172021);--ink:light-dark(#16201f,#eef2ee);--mut:light-dark(#54615f,#a5b3b0);--line:light-dark(#d5dad3,#364445);--red:light-dark(#b8121f,#ff6a68);--fill:light-dark(#b8121f,#c3303a);--done:light-dark(#0b4bb3,#7ab6ff);--gold:light-dark(#f2b200,#d99c10);--soft:light-dark(#eceee8,#223031);--oth:light-dark(#a9afa9,#566465);--rad:light-dark(#00755f,#4fd6b3);--alt:light-dark(#6b5a86,#b9a5da);--water:light-dark(#9cc0cd,#1b3440)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--sea);color:var(--ink);font:16px/1.45 "Barlow Semi Condensed","Arial Narrow",system-ui,sans-serif;overflow:hidden}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}a{color:var(--red)}
+:focus-visible{outline:3px solid var(--done);outline-offset:2px}h1,h2,h3,p{margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#app{position:fixed;inset:0;overflow:hidden}
+#map{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;display:block}
+#load{position:absolute;inset:0;display:grid;place-content:center;gap:10px;background:var(--sea);z-index:9;text-align:center;padding:24px}
+#load h1{font-size:34px;line-height:1.05}#load i{display:block;height:8px;border-radius:4px;background:var(--de);overflow:hidden}#load b{display:block;height:100%;width:3%;background:var(--red)}
+.ctl{position:absolute;right:12px;top:12px;display:grid;gap:8px;z-index:3}
+.ctl button,.ctl a{width:44px;height:44px;border:0;border-radius:10px;background:var(--bg);box-shadow:0 1px 5px #0004;font-size:22px;display:grid;place-items:center;text-decoration:none;color:var(--ink);padding:0}
+.ctl a{font-size:14px;font-weight:700}.ctl svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2}
+#lay{position:absolute;right:64px;top:12px;background:var(--bg);border-radius:12px;padding:10px 14px;box-shadow:0 2px 12px #0005;z-index:4;width:min(270px,calc(100vw - 90px))}
+#lay label{display:flex;gap:10px;align-items:center;min-height:40px}#lay input{width:20px;height:20px;accent-color:var(--fill)}#lay i{width:26px;height:0;border-top:4px solid;flex:none}
+#panel{position:absolute;z-index:5;background:var(--bg);display:flex;flex-direction:column;box-shadow:0 0 18px #0004}
+#grab{display:none;border:0;background:none;height:26px;flex:none;width:100%}#grab::before{content:"";display:block;width:44px;height:5px;border-radius:3px;background:var(--oth);margin:auto}
+#sr{display:flex;gap:8px;padding:12px 16px 8px}
+input,select{height:44px;border:1px solid var(--line);border-radius:10px;background:var(--de);padding:0 12px;width:100%;font-size:16px}
+#tabs{display:grid;grid-template-columns:repeat(5,auto);border-bottom:1px solid var(--line);padding:0 8px;flex:none}
+#tabs button{border:0;background:none;height:44px;padding:0 2px;font-size:15px;font-weight:600;color:var(--mut);border-bottom:3px solid transparent}#tabs [aria-selected=true]{color:var(--ink);border-color:var(--red)}
+#body{overflow-y:auto;flex:1;padding:14px 16px 28px;overscroll-behavior:contain}
+@media(min-width:760px){#panel{left:0;top:0;bottom:0;width:390px}}
+@media(max-width:759px){#panel{left:0;right:0;bottom:0;height:46%;border-radius:18px 18px 0 0;transition:height .22s}#panel[data-s=full]{height:92%}#panel[data-s=peek]{height:128px}#grab{display:block}#sr{padding-top:0}}
+h1{font-size:28px;line-height:1.08}h2{font-size:26px;line-height:1.1}h3{font-size:18px;margin:20px 0 8px}
+.mut{color:var(--mut)}.sm{font-size:14px}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.li{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;width:100%;text-align:left;border:0;background:none;border-bottom:1px solid var(--line);padding:9px 0;min-height:50px;line-height:1.25}
+.li small{display:block;color:var(--mut);font-size:14px}.li:hover{background:var(--soft)}
+.k{background:var(--fill);color:#fff;border-radius:5px;font-weight:700;padding:2px 7px;font-size:14px;min-width:46px;text-align:center}.k.r{background:none;color:var(--red);box-shadow:inset 0 0 0 1.5px var(--red)}.k.d,.k.m{background:var(--ink);color:var(--bg)}
+.k.g{background:var(--rad);color:var(--bg)}.fx{border-collapse:collapse;width:100%}.fx td{border-bottom:1px solid var(--line);padding:7px 0}.fx td+td{text-align:right;font-weight:600}
+.pc{font-weight:700;color:var(--done);font-size:14px;white-space:nowrap}
+.btn{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--soft);padding:8px 14px;font-weight:600;text-decoration:none;color:var(--ink);display:inline-flex;align-items:center}
+.btn.p{background:light-dark(#0b4bb3,#7ab6ff);color:light-dark(#fff,#0c1a2b);border:0}.btn.on{background:var(--ink);color:var(--bg)}
+.bar{height:10px;background:var(--line);border-radius:5px;overflow:hidden;margin:6px 0}.bar b{display:block;height:100%;background:var(--done)}
+.big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}.big b{display:block;font-size:27px;line-height:1.05}.big span{color:var(--mut);font-size:14px}
+form{display:grid;gap:8px;background:var(--soft);border-radius:12px;padding:12px;margin-top:14px}form label{font-size:14px;color:var(--mut);display:grid;gap:3px}.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ck{display:flex!important;grid-auto-flow:column;gap:10px!important;align-items:center;min-height:40px;font-size:15px!important;color:var(--ink)!important}.ck input{width:20px;height:20px}
+.ac{position:relative}.ac ul{position:absolute;left:0;right:0;top:100%;z-index:9;margin:2px 0 0;padding:4px;list-style:none;background:var(--bg);border:1px solid var(--line);border-radius:10px;box-shadow:0 6px 18px #0004}.ac li button{width:100%;min-height:42px;text-align:left;border:0;background:none;padding:4px 10px}.ac li button:hover{background:var(--soft)}
+.seq{list-style:none;margin:0;padding:0}.seq li{position:relative;padding:0 0 0 26px;min-height:32px;display:flex;align-items:center}.seq li::before{content:"";position:absolute;left:7px;top:0;bottom:0;width:5px;background:var(--red)}.seq li.y::before{background:var(--done);width:7px;left:6px}.seq li:first-child::before{top:50%}.seq li:last-child::before{bottom:50%}
+.seq li.s::after{content:"";position:absolute;left:3px;width:13px;height:13px;border-radius:50%;background:var(--bg);border:3px solid var(--ink)}.seq button{border:0;background:none;text-align:left;min-height:32px;padding:3px 0;width:100%}.seq .c b{font-weight:700}
+.seq li.o button{background:var(--soft);border-radius:8px;padding:5px 10px;margin:3px 0;font-size:15px}
+.lk{display:grid;gap:8px;margin-top:12px}.lk a{display:block;padding:9px 12px;border-radius:10px;background:var(--soft);text-decoration:none;font-weight:600}
+#toast{position:absolute;left:50%;top:14px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:10px;padding:10px 16px;z-index:8;display:flex;gap:14px;align-items:center;max-width:calc(100vw - 32px)}#toast button{border:0;background:none;text-decoration:underline;font-weight:700;min-height:28px}
+[hidden]{display:none!important}
+@media(max-width:759px){#toast{left:12px;right:68px;transform:none;max-width:none}}
+</style></head><body>
+<div id="app">
+<canvas id="map" tabindex="0" aria-label="Karte des Schienennetzes. Pfeiltasten verschieben, Plus und Minus zoomen."></canvas>
+<div class="ctl"><button id="zi" aria-label="Vergrößern">+</button><button id="zo" aria-label="Verkleinern">−</button><button id="home" aria-label="Ganz Deutschland"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button><button id="lb" aria-label="Ebenen" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M12 4 3 9l9 5 9-5zM3 14l9 5 9-5"/></svg></button><a id="orm" target="_blank" rel="noopener" href="https://www.openrailwaymap.org/" aria-label="Diesen Ausschnitt in OpenRailwayMap öffnen">ORM</a></div>
+<div id="lay" hidden></div>
+<section id="panel" data-s="half" aria-label="Verzeichnis"><button id="grab" aria-label="Bereich vergrößern oder verkleinern"></button>
+<div id="sr"><input id="q" type="search" placeholder="Strecke, Bahnhof, Brücke, Radweg" aria-label="Suchen" autocomplete="off"></div>
+<div id="tabs" role="tablist"><button role="tab" data-t="s">Strecken</button><button role="tab" data-t="b">Bauwerke</button><button role="tab" data-t="p">Panorama</button><button role="tab" data-t="o">Stillgelegt</button><button role="tab" data-t="l">Logbuch</button></div>
+<div id="body"></div></section>
+<div id="toast" hidden role="status"></div>
+<div id="load"><h1>Streckenkarte Deutschland</h1><p id="lt">Netz wird geladen</p><i><b id="lp"></b></i></div>
+</div>
+<script src="app.js"></script>
+</body></html>
