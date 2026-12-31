@@ -7,7 +7,7 @@ Die Karte ist eine statische Web-App (`index.html`, `app.js`, `data/*.json`, `fo
 ## Daten
 
 - **Deutschland:** Netz nach „Personenverkehr Deutschland“ (Stand 2015), ergänzt um Bahntrassenradwege und ausgewählte Museumsbahnen.
-- **Österreich und Schweiz:** Linien, Bahnhöfe und Verläufe aus OpenStreetMap (Stand Dezember 2026), vereinfacht. Dazu kommen ausgewählte Panoramastrecken.
+- **Österreich und Schweiz:** Linien, Bahnhöfe und Verläufe aus OpenStreetMap (Stand Dezember 2026), vereinfacht. Dazu kommen ausgewählte Panoramastrecken. Grenzüberschreitende Lücken bei Andermatt–Göschenen, Basel SBB–Basel Bad Bf und Locarno–Domodossola–Brig wurden aus OpenStreetMap-Relationen ergänzt.
 - **Stillgelegt, Radwege und Museumsbahnen:** Radwegdaten überwiegend nach bahntrassenradeln.de; Museumsbahnen aus OpenStreetMap (`railway:preserved=yes`).
 - **Kartenhintergrund:** Natural Earth, Stationsdaten u. a. DB InfraGO (CC BY 4.0), ÖBB, SBB und OpenStreetMap-Mitwirkende.
 
