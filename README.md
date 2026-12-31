@@ -49,9 +49,17 @@ Ein Eintrag sieht so aus:
 
 `t` ist der Titel, `s` die Liste der Bahnhof-IDs entlang der Fahrt, `km` die Distanz, `d` ein optionales Datum, `n` eine Notiz, `r` optional die ID eines Bahntrassenradwegs und `c` ein Erstellungszeitstempel in Millisekunden.
 
+Für `d` akzeptiert die API gültige Kalendertage im Format `YYYY-MM-DD` (Anzeige: `DD.MM.YYYY`). Fehlendes Feld, `null` und `""` stehen für undatierte Fahrten. Andere Werte führen zu HTTP 400. Alte Einträge bleiben lesbar; beim erneuten Speichern muss das Datum gültig oder leer sein.
+
+## Tests
+
+`python3 -m unittest discover` prüft die Datumsvalidierung und die Dateifreigabe mit einer temporären Datenbank und lokalen HTTP-Anfragen.
+
 ## Deployment
 
-Auf dem Server als systemd-Service betreiben, zum Beispiel `/etc/systemd/system/streckenkarte.service`:
+Der Python-Server liefert nur die in `server.py` unter `PUBLIC_FILES` aufgeführten Webdateien aus. Neue Karten- oder Schriftdateien dort ergänzen. Symbolische Links werden nicht ausgeliefert. Für den Dauerbetrieb die Datenbank inklusive SQLite-Begleitdateien getrennt vom Webverzeichnis ablegen. Das folgende Beispiel lässt systemd das beschreibbare Verzeichnis anlegen:
+
+`/etc/systemd/system/streckenkarte.service` (bei bestehender Installation vor der Umstellung den Dienst stoppen und die Datenbank per SQLite-Backup übernehmen oder den bisherigen `DB_PATH` beibehalten):
 
 ```ini
 [Unit]
@@ -60,6 +68,8 @@ After=network.target
 
 [Service]
 User=exedev
+StateDirectory=streckenkarte
+Environment=DB_PATH=/var/lib/streckenkarte/streckenkarte.db
 WorkingDirectory=/home/exedev/streckenkarte
 ExecStart=/usr/bin/python3 server.py
 Restart=always
