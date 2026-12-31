@@ -1,8 +1,17 @@
-# Streckenkarte Deutschland
+# Streckenkarte DACH
 
-Interaktive Karte des deutschen Schienennetzes: Strecken, Bauwerke, Panoramastrecken, stillgelegte Bahntrassen und ein persönliches Logbuch gefahrener Strecken.
+Interaktive Karte der Bahnstrecken in Deutschland, Österreich und der Schweiz: Strecken, Bauwerke, Panoramastrecken, stillgelegte Bahntrassen, Bahntrassenradwege, Museumsbahnen und ein persönliches Logbuch gefahrener Strecken.
 
-Die Karte selbst ist eine statische Web-App (`index.html`, `app.js`, `data/*.json`, `fonts/`). Das Logbuch wird über eine kleine Python-API in einer SQLite-Datenbank gespeichert. Es gibt keine Anmeldung: alle Besucher teilen sich ein Logbuch, was für Betrieb im eigenen Netz (Tailnet) gedacht ist.
+Die Karte ist eine statische Web-App (`index.html`, `app.js`, `data/*.json`, `fonts/`). Das Logbuch wird über eine kleine Python-API in einer SQLite-Datenbank gespeichert. Es gibt keine Anmeldung: alle Besucher teilen sich ein Logbuch, was für Betrieb im eigenen Netz (Tailnet) gedacht ist.
+
+## Daten
+
+- **Deutschland:** Netz nach „Personenverkehr Deutschland“ (Stand 2015), ergänzt um Bahntrassenradwege und ausgewählte Museumsbahnen.
+- **Österreich und Schweiz:** Linien, Bahnhöfe und Verläufe aus OpenStreetMap (Stand Dezember 2026), vereinfacht. Dazu kommen ausgewählte Panoramastrecken.
+- **Stillgelegt, Radwege und Museumsbahnen:** Radwegdaten überwiegend nach bahntrassenradeln.de; Museumsbahnen aus OpenStreetMap (`railway:preserved=yes`).
+- **Kartenhintergrund:** Natural Earth, Stationsdaten u. a. DB InfraGO (CC BY 4.0), ÖBB, SBB und OpenStreetMap-Mitwirkende.
+
+Die Verläufe sind vereinfacht und eignen sich nicht zur Navigation. OpenStreetMap-Daten stehen unter ODbL.
 
 ## Starten
 
@@ -50,6 +59,7 @@ Description=Streckenkarte
 After=network.target
 
 [Service]
+User=exedev
 WorkingDirectory=/home/exedev/streckenkarte
 ExecStart=/usr/bin/python3 server.py
 Restart=always
@@ -58,4 +68,4 @@ Restart=always
 WantedBy=multi-user.target
 ```
 
-Der Dienst lauscht lokal auf Port 8000. Für den Zugriff aus dem Tailnet reicht die Tailscale-Adresse des Rechners; der exe.dev-Proxy kann zusätzlich privat auf denselben Port zeigen.
+Der Dienst lauscht auf Port 8000. Für den Zugriff aus dem Tailnet reicht die Tailscale-Adresse des Rechners; der exe.dev-Proxy kann zusätzlich privat auf denselben Port zeigen.

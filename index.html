@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8">
-<title>Streckenkarte Deutschland</title>
-<meta name="description" content="Interaktive Karte deutscher Bahnstrecken mit Brücken, Tunneln, Panoramastrecken, Bahntrassenradwegen und Logbuch.">
+<title>Streckenkarte Deutschland, Österreich und Schweiz</title>
+<meta name="description" content="Interaktive Karte der Bahnstrecken in Deutschland, Österreich und der Schweiz mit Brücken, Tunneln, Panoramastrecken, Bahntrassenradwegen, Museumsbahnen und Logbuch.">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
@@ -9,7 +9,7 @@
 @font-face{font-family:"Barlow Semi Condensed";font-weight:500;font-display:swap;src:url(fonts/barlow-semi-condensed-latin-500-normal.woff2) format("woff2")}
 @font-face{font-family:"Barlow Semi Condensed";font-weight:600;font-display:swap;src:url(fonts/barlow-semi-condensed-latin-600-normal.woff2) format("woff2")}
 @font-face{font-family:"Barlow Semi Condensed";font-weight:700;font-display:swap;src:url(fonts/barlow-semi-condensed-latin-700-normal.woff2) format("woff2")}
-:root{color-scheme:light dark;--sea:light-dark(#b9d0d9,#0f1b20);--land:light-dark(#e6e8e0,#1b2526);--de:light-dark(#f8f8f3,#263233);--bg:light-dark(#fbfbf8,#172021);--ink:light-dark(#16201f,#eef2ee);--mut:light-dark(#54615f,#a5b3b0);--line:light-dark(#d5dad3,#364445);--red:light-dark(#b8121f,#ff6a68);--fill:light-dark(#b8121f,#c3303a);--done:light-dark(#0b4bb3,#7ab6ff);--gold:light-dark(#f2b200,#d99c10);--soft:light-dark(#eceee8,#223031);--oth:light-dark(#a9afa9,#566465);--rad:light-dark(#00755f,#4fd6b3);--alt:light-dark(#6b5a86,#b9a5da);--water:light-dark(#9cc0cd,#1b3440)}
+:root{color-scheme:light dark;--sea:light-dark(#b9d0d9,#0f1b20);--land:light-dark(#e6e8e0,#1b2526);--de:light-dark(#f8f8f3,#263233);--bg:light-dark(#fbfbf8,#172021);--ink:light-dark(#16201f,#eef2ee);--mut:light-dark(#54615f,#a5b3b0);--line:light-dark(#d5dad3,#364445);--red:light-dark(#b8121f,#ff6a68);--fill:light-dark(#b8121f,#c3303a);--done:light-dark(#0b4bb3,#7ab6ff);--gold:light-dark(#f2b200,#d99c10);--soft:light-dark(#eceee8,#223031);--oth:light-dark(#a9afa9,#566465);--rad:light-dark(#00755f,#4fd6b3);--alt:light-dark(#6b5a86,#b9a5da);--water:light-dark(#9cc0cd,#1b3440);--her:light-dark(#8a5200,#e0a84e)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}html,body{height:100%}
 body{margin:0;background:var(--sea);color:var(--ink);font:16px/1.45 "Barlow Semi Condensed","Arial Narrow",system-ui,sans-serif;overflow:hidden}
@@ -61,11 +61,11 @@ form{display:grid;gap:8px;background:var(--soft);border-radius:12px;padding:12px
 <div class="ctl"><button id="zi" aria-label="Vergrößern">+</button><button id="zo" aria-label="Verkleinern">−</button><button id="home" aria-label="Ganz Deutschland"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button><button id="lb" aria-label="Ebenen" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M12 4 3 9l9 5 9-5zM3 14l9 5 9-5"/></svg></button><a id="orm" target="_blank" rel="noopener" href="https://www.openrailwaymap.org/" aria-label="Diesen Ausschnitt in OpenRailwayMap öffnen">ORM</a></div>
 <div id="lay" hidden></div>
 <section id="panel" data-s="half" aria-label="Verzeichnis"><button id="grab" aria-label="Bereich vergrößern oder verkleinern"></button>
-<div id="sr"><input id="q" type="search" placeholder="Strecke, Bahnhof, Brücke, Radweg" aria-label="Suchen" autocomplete="off"></div>
+<div id="sr"><input id="q" type="search" placeholder="Strecke, Bahnhof, Brücke, Radweg, Museumsbahn" aria-label="Suchen" autocomplete="off"></div>
 <div id="tabs" role="tablist"><button role="tab" data-t="s">Strecken</button><button role="tab" data-t="b">Bauwerke</button><button role="tab" data-t="p">Panorama</button><button role="tab" data-t="o">Stillgelegt</button><button role="tab" data-t="l">Logbuch</button></div>
 <div id="body"></div></section>
 <div id="toast" hidden role="status"></div>
-<div id="load"><h1>Streckenkarte Deutschland</h1><p id="lt">Netz wird geladen</p><i><b id="lp"></b></i></div>
+<div id="load"><h1>Streckenkarte DACH</h1><p id="lt">Netz wird geladen</p><i><b id="lp"></b></i></div>
 </div>
 <script src="app.js"></script>
 </body></html>
