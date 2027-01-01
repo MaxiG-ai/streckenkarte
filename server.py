@@ -12,6 +12,7 @@ import os
 import secrets
 import sqlite3
 import time
+from datetime import date as calendar_date
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
@@ -22,6 +23,11 @@ HOST = os.environ.get("HOST", "0.0.0.0")
 PORT = int(os.environ.get("PORT", "8000"))
 MAX_BODY = 2 * 1024 * 1024
 STATIC_CACHE = {"data", "fonts"}
+PUBLIC_FILES = {
+    "index.html", "app.js", "fonts/LICENSE.txt",
+    *(f"data/{name}.json" for name in ("base", "edges", "lines", "nodes", "old", "scenic", "structures")),
+    *(f"fonts/barlow-semi-condensed-latin-{weight}-normal.woff2" for weight in (400, 500, 600, 700)),
+}
 
 
 def connect() -> sqlite3.Connection:
@@ -90,8 +96,15 @@ def validate_trip(data: object) -> dict:
     date = data.get("d", "")
     if date is None:
         date = ""
-    if not isinstance(date, str) or len(date) > 40:
+    if not isinstance(date, str):
         raise ValueError("invalid d")
+    if date:
+        try:
+            parsed = calendar_date.fromisoformat(date)
+        except ValueError:
+            raise ValueError("invalid d") from None
+        if parsed.isoformat() != date:
+            raise ValueError("invalid d")
     note = data.get("n", "")
     if note is None:
         note = ""
@@ -194,16 +207,12 @@ class Handler(BaseHTTPRequestHandler):
             rel = "index.html"
         else:
             rel = unquote(path.lstrip("/"))
-        target = (BASE_DIR / rel).resolve()
-        try:
-            target.relative_to(BASE_DIR)
-        except ValueError:
-            self.send_error(403)
-            return
-        if any(part.startswith(".") for part in Path(rel).parts) or rel.endswith(".db") or rel.endswith(".py"):
+        if rel not in PUBLIC_FILES:
             self.send_error(404)
             return
-        if not target.is_file():
+        target = BASE_DIR / rel
+        # An allowlisted name must not redirect to another file through a symlink.
+        if not target.is_file() or target.resolve() != target:
             self.send_error(404)
             return
         ctype, _ = mimetypes.guess_type(str(target))
